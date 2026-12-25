@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "recordDate": "2026-12-25",
+  "owner": {
+    "githubLogin": "Quadrates256",
+    "displayName": "Octavious Blackmon",
+    "organization": "OBSOFTWARE"
+  },
+  "controlPlane": {
+    "repository": "INTE-UNIVERSAL-CLOUD-OF-RECORD",
+    "branch": "main"
+  },
+  "fleet": {
+    "mode": "active",
+    "maintenanceMessage": "The INTE Universal Cloud is temporarily paused by its owner.",
+    "ownerOnlyKillSwitch": true
+  },
+  "hosting": {
+    "staticProvider": "GitHub Pages",
+    "edgeProvider": "Cloudflare Workers",
+    "cloudflareBanLiftedByOwner": true
+  },
+  "platforms": [
+    {
+      "name": "GitHub source",
+      "status": "active",
+      "notes": "Configuration of record for all four repositories."
+    },
+    {
+      "name": "Static Web / HTML",
+      "status": "active",
+      "notes": "Static-first delivery; no backend is required to use the Hub."
+    },
+    {
+      "name": "Browser (desktop)",
+      "status": "active",
+      "notes": "Static Hub and Console."
+    },
+    {
+      "name": "Browser (mobile)",
+      "status": "active",
+      "notes": "Responsive static Hub and Console."
+    },
+    {
+      "name": "GitHub Pages",
+      "status": "ready",
+      "notes": "Hub deployment workflow is provided; enable Pages with GitHub Actions in repository settings."
+    },
+    {
+      "name": "Console View §00IY",
+      "status": "active",
+      "notes": "Client-side display; no device telemetry is collected by this control plane."
+    },
+    {
+      "name": "Radio / TV / Probes",
+      "status": "registered",
+      "notes": "Registry only; stream health checks require explicit allowlisted endpoints."
+    },
+    {
+      "name": "Binary Encryption Corner",
+      "status": "designation-only",
+      "notes": "Documentation/designation; no financial or custody operation."
+    }
+  ],
+  "repositories": [
+    {
+      "name": "INTE-UNIVERSAL-HUB",
+      "visibility": "public",
+      "role": "Primary Hub payload, registers, Console, and App modes.",
+      "status": "live",
+      "launchFile": "LAUNCH.md"
+    },
+    {
+      "name": "aifma-spaceforce-institution",
+      "visibility": "private",
+      "role": "Beta applications and local-only Sandbox Ledger prototypes.",
+      "status": "live",
+      "launchFile": "LAUNCH.md"
+    },
+    {
+      "name": "Meta-Muse",
+      "visibility": "public",
+      "role": "Plug Intelligence and original Cloud seed.",
+      "status": "live",
+      "launchFile": "LAUNCH.md"
+    },
+    {
+      "name": "INTE-UNIVERSAL-CLOUD-OF-RECORD",
+      "visibility": "public",
+      "role": "Central control plane and sole configuration authority.",
+      "status": "active",
+      "launchFile": "LAUNCH-STATUS.md"
+    }
+  ],
+  "servicePrototypes": {
+    "deviceStatus": "not-configured",
+    "radioTvHealth": "not-configured",
+    "walletNodeStatus": "prototype-not-connected"
+  },
+  "legalNotice": "All financial, token, dividend, wallet, and banking language is designation / prototype / sandbox only. No live financial rails are connected. Production financial services require licensed providers, compliance review, security controls, and a defined custody model."
+}
