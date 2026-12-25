@@ -49,5 +49,13 @@ Owner retains sole authority for any production deployment.
 - Spaceforce Institution: https://github.com/Quadrates256/aifma-spaceforce-institution
 - Meta-Muse: https://github.com/Quadrates256/Meta-Muse
 
+## GitOps and orchestration
+
+`CLOUD-MANIFEST.json` is the canonical configuration. `CLOUD-MANIFEST.md` and the control plane's `LAUNCH-STATUS.md` are generated and checked in CI. Pull requests validate the manifest and focused Python tests; a push to `main` opens generated launch-status PRs in the three dependent repositories and dispatches a configuration update to the Hub.
+
+The three dependent repositories report main-branch commit observations through GitHub `repository_dispatch`; reports are retained in the control-plane workflow run summary and are not configuration authority. The Cloudflare Worker is owner-approved as of 2026-12-25, superseding the earlier exclusion. The Hub's delivery workflow remains gated on Pages setup and Cloudflare secrets/variables. No resources are provisioned by this control-plane repository. See [`docs/orchestration/OPERATIONS.md`](docs/orchestration/OPERATIONS.md) for setup and operating limits.
+
+Before enabling fan-out, install a GitHub App on only these four repositories and configure `FLEET_APP_ID` and `FLEET_APP_PRIVATE_KEY` as Actions secrets in the control plane and each dependent repository. The app needs `Contents: write`, `Pull requests: write`, and `Actions: write` for generated status PRs and repository dispatch. No app bypass of branch protection is needed; status changes are published only after the resulting PR is reviewed and merged. The owner-mode workflow accepts dispatches only from `Quadrates256`; configure the repository's ruleset so the owner-controlled workflow can commit its pause/resume command.
+
 **Stamp of Record**  
 OBSOFTWARE@COPYRIGHT.ITC · 2026-12-25 · Full Launch Sequence Complete
